@@ -2,6 +2,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { colorAnalysisData } from "@/data/colorAnalysis";
 import { Palette, Sparkles, Shirt, Gem, Scissors, Zap } from "lucide-react";
+import BeforeAfterComparison from "@/components/BeforeAfterComparison";
 
 export default function Home() {
   const {
@@ -372,6 +373,9 @@ export default function Home() {
           </Card>
         </div>
       </section>
+
+      {/* Before & After Comparisons */}
+      <BeforeAfterComparison />
 
       {/* Fashion Illustrations */}
       <section className="container py-12">
