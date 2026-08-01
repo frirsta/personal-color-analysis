@@ -1,8 +1,10 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { colorAnalysisData } from "@/data/colorAnalysis";
-import { Palette, Sparkles, Shirt, Gem, Scissors, Zap } from "lucide-react";
+import { Palette, Sparkles, Shirt, Gem, Scissors, Zap, Upload } from "lucide-react";
 import BeforeAfterComparison from "@/components/BeforeAfterComparison";
+import { Link } from "wouter";
+import { Button } from "@/components/ui/button";
 
 export default function Home() {
   const {
@@ -28,6 +30,12 @@ export default function Home() {
               Personal Color Analysis
             </h1>
           </div>
+          <Link href="/analyze">
+            <Button className="flex items-center gap-2 bg-amber-600 hover:bg-amber-700">
+              <Upload className="w-4 h-4" />
+              Get Your Analysis
+            </Button>
+          </Link>
         </div>
       </header>
 
