@@ -1,83 +1,85 @@
 export const colorAnalysisData = {
   personalInfo: {
-    seasonalType: "Dark Autumn",
-    seasonalDescription: "Deep, warm, and rich with high contrast",
-    undertone: "Warm (Golden/Bronze)",
-    undertoneDescription: "Your skin has warm, golden undertones that harmonize beautifully with warm-based colors"
+    seasonalType: "Warm Autumn",
+    seasonalDescription: "Warm, earthy, and radiant with golden undertones",
+    undertone: "Warm (Golden/Peachy)",
+    undertoneDescription: "Your skin has warm, golden-peachy undertones that create a radiant, sun-kissed glow. This warm undertone is the foundation of your color palette.",
+    analysisNote: "Updated analysis based on current photo (2026) showing refined warm undertones"
   },
 
   skinToneAnalysis: {
     title: "Skin Tone Analysis",
-    description: "Your skin features warm, golden undertones with a neutral-warm base. This creates a beautiful canvas for rich, warm colors.",
+    description: "Your skin features warm, golden-peachy undertones with a radiant, sun-kissed appearance. The medium depth of your skin creates beautiful contrast with your dark hair and warm brown eyes.",
     characteristics: [
-      "Warm, golden undertones",
-      "Neutral to neutral-warm base",
+      "Warm, golden-peachy undertones",
+      "Radiant, sun-kissed glow",
+      "Medium skin depth",
       "High contrast with hair and eyes",
-      "Bronze or golden glow"
+      "Golden luminosity"
     ],
     swatches: [
       { name: "Light Warm", hex: "#F5D5B8" },
-      { name: "Medium Warm", hex: "#D4A574" },
+      { name: "Medium Warm (Your Tone)", hex: "#D4A574" },
       { name: "Deep Warm", hex: "#8B6F47" }
     ]
   },
 
   eyeColorAnalysis: {
     title: "Eye Color Analysis",
-    description: "Your dark brown eyes are characteristic of the Dark Autumn palette. The depth and warmth create natural contrast with your skin.",
+    description: "Your warm medium-brown eyes with golden undertones are characteristic of the Warm Autumn palette. The warmth creates natural harmony with your skin tone.",
     characteristics: [
-      "Dark brown with warm undertones",
-      "High contrast with whites of eyes",
-      "Possible golden or amber flecks",
-      "Rich, warm appearance"
+      "Warm medium-brown with golden flecks",
+      "Soft, warm appearance",
+      "Golden undertones",
+      "Harmonizes beautifully with skin tone"
     ],
     swatches: [
-      { name: "Eye Color", hex: "#5C4033" },
-      { name: "Warm Brown", hex: "#8B6F47" },
-      { name: "Deep Brown", hex: "#3E2723" }
+      { name: "Eye Color", hex: "#8B6F47" },
+      { name: "Golden Warm", hex: "#D4A017" },
+      { name: "Warm Brown", hex: "#A0826D" }
     ]
   },
 
   hairColorAnalysis: {
     title: "Hair Color Analysis",
-    description: "Your dark brown hair with warm undertones is the perfect foundation for the Dark Autumn palette. The natural warmth creates beautiful dimension.",
+    description: "Your dark brown/black hair with warm undertones is the perfect foundation for the Warm Autumn palette. The natural depth creates beautiful dimension and contrast.",
     characteristics: [
-      "Dark brown with warm undertones",
-      "Possible golden or reddish highlights in sunlight",
-      "Rich, deep appearance",
-      "Natural shine and warmth"
+      "Dark brown/black with warm undertones",
+      "Natural depth and richness",
+      "Possible golden or warm highlights in sunlight",
+      "Rich, warm appearance"
     ],
     swatches: [
-      { name: "Hair Color", hex: "#3E2723" },
+      { name: "Hair Color", hex: "#2C1810" },
       { name: "Warm Highlight", hex: "#6D4C41" },
       { name: "Deep Tone", hex: "#1B1B1B" }
     ]
   },
 
   seasonalColorPalette: {
-    title: "Dark Autumn Color Palette",
-    description: "These are your most flattering colors. They harmonize with your warm undertones and create a cohesive, polished appearance.",
+    title: "Warm Autumn Color Palette",
+    description: "These are your most flattering colors. They harmonize with your warm, golden undertones and create a cohesive, radiant appearance.",
     primaryColors: [
-      { name: "Deep Teal", hex: "#1B4D4D", rgb: "27, 77, 77" },
-      { name: "Burnt Orange", hex: "#B85C3C", rgb: "184, 92, 60" },
-      { name: "Burgundy", hex: "#6B2C2C", rgb: "107, 44, 44" },
-      { name: "Olive Green", hex: "#556B2F", rgb: "85, 107, 47" },
-      { name: "Mustard Yellow", hex: "#D4A017", rgb: "212, 160, 23" },
-      { name: "Chocolate Brown", hex: "#5C4033", rgb: "92, 64, 51" },
-      { name: "Warm Charcoal", hex: "#3E3E3E", rgb: "62, 62, 62" },
-      { name: "Terracotta", hex: "#C85A54", rgb: "200, 90, 84" }
+      { name: "Warm Gold", hex: "#D4A017", rgb: "212, 160, 23" },
+      { name: "Terracotta", hex: "#C85A54", rgb: "200, 90, 84" },
+      { name: "Warm Olive", hex: "#6B8E23", rgb: "107, 142, 35" },
+      { name: "Burnt Sienna", hex: "#8B4513", rgb: "139, 69, 19" },
+      { name: "Warm Coral", hex: "#FF7F50", rgb: "255, 127, 80" },
+      { name: "Peachy Beige", hex: "#FDBCB4", rgb: "253, 188, 180" },
+      { name: "Warm Caramel", hex: "#A0826D", rgb: "160, 130, 109" },
+      { name: "Golden Brown", hex: "#8B6F47", rgb: "139, 111, 71" }
     ],
     neutrals: [
       { name: "Warm Cream", hex: "#F5E6D3", rgb: "245, 230, 211" },
-      { name: "Beige", hex: "#D4A574", rgb: "212, 165, 116" },
-      { name: "Dark Brown", hex: "#5C4033", rgb: "92, 64, 51" },
-      { name: "Charcoal", hex: "#3E3E3E", rgb: "62, 62, 62" }
+      { name: "Warm Beige", hex: "#D4A574", rgb: "212, 165, 116" },
+      { name: "Warm Taupe", hex: "#A0826D", rgb: "160, 130, 109" },
+      { name: "Warm Brown", hex: "#8B6F47", rgb: "139, 111, 71" }
     ],
     colorsToAvoid: [
-      { name: "Icy White", hex: "#FFFFFF", reason: "Too cool and stark" },
-      { name: "Bright Pink", hex: "#FF1493", reason: "Too cool and artificial" },
+      { name: "Cool Pink", hex: "#FF1493", reason: "Too cool and artificial" },
+      { name: "Icy White", hex: "#FFFFFF", reason: "Too stark and cool" },
       { name: "Cool Blue", hex: "#0000FF", reason: "Competes with your warmth" },
-      { name: "Pastel Colors", hex: "#FFB3BA", reason: "Too light and cool" },
+      { name: "Cool Purple", hex: "#800080", reason: "Too cool for your palette" },
       { name: "Silver", hex: "#C0C0C0", reason: "Drains warmth from complexion" }
     ]
   },
@@ -85,54 +87,54 @@ export const colorAnalysisData = {
   colorRecommendations: {
     clothing: {
       title: "Clothing Color Suggestions",
-      description: "These colors will make your complexion glow and create a harmonious, polished appearance.",
+      description: "These warm, earthy colors will make your complexion glow and create a harmonious, radiant appearance.",
       recommendations: [
         {
           category: "Everyday Basics",
-          colors: ["Warm Cream", "Chocolate Brown", "Warm Charcoal", "Olive Green"],
-          tips: "Build your wardrobe foundation with these versatile neutrals that complement your warm undertones."
+          colors: ["Warm Cream", "Warm Brown", "Warm Taupe", "Warm Olive"],
+          tips: "Build your wardrobe foundation with these versatile neutrals that complement your warm, golden undertones."
         },
         {
           category: "Statement Colors",
-          colors: ["Burnt Orange", "Deep Teal", "Burgundy", "Mustard Yellow"],
-          tips: "These rich, warm colors will make you stand out while enhancing your natural coloring."
+          colors: ["Warm Gold", "Terracotta", "Burnt Sienna", "Warm Coral"],
+          tips: "These rich, warm colors will make you stand out while enhancing your natural radiance."
         },
         {
-          category: "Jewel Tones",
-          colors: ["Deep Teal", "Burgundy", "Terracotta"],
-          tips: "Jewel tones are your secret weapon—they create depth and sophistication."
+          category: "Earthy Tones",
+          colors: ["Warm Olive", "Burnt Sienna", "Warm Caramel", "Golden Brown"],
+          tips: "Earthy tones are your secret weapon—they create warmth and sophistication."
         },
         {
           category: "Avoid",
-          colors: ["Icy White", "Bright Pink", "Cool Blue", "Pastel Colors"],
-          tips: "These colors can wash you out or create an unflattering contrast with your warm undertones."
+          colors: ["Cool Pink", "Icy White", "Cool Blue", "Cool Purple"],
+          tips: "These colors can clash with your warm undertones or create an unflattering contrast."
         }
       ]
     },
 
     makeup: {
       title: "Makeup Color Suggestions",
-      description: "Enhance your natural beauty with makeup colors that complement your warm undertones.",
+      description: "Enhance your natural beauty with makeup colors that complement your warm, golden undertones.",
       recommendations: [
         {
           category: "Lipstick",
-          colors: ["Warm Reds", "Terracotta", "Burgundy", "Warm Plum"],
-          tips: "Look for warm-based reds and deep berry tones. Avoid cool pinks and cool reds."
+          colors: ["Warm Reds", "Terracotta", "Warm Coral", "Peachy Tones"],
+          tips: "Look for warm-based reds, corals, and peachy tones. Avoid cool pinks and cool reds."
         },
         {
           category: "Eyeshadow",
-          colors: ["Warm Browns", "Copper", "Olive Green", "Deep Teal"],
-          tips: "Warm metallics and earthy tones will make your eyes pop. Bronze and copper are especially flattering."
+          colors: ["Warm Gold", "Copper", "Warm Olive", "Terracotta"],
+          tips: "Warm metallics and earthy tones will make your eyes pop. Gold and copper are especially flattering."
         },
         {
           category: "Blush",
-          colors: ["Warm Peach", "Terracotta", "Warm Plum", "Brick Red"],
-          tips: "Choose warm, earthy blush tones that enhance your natural flush without looking ashy."
+          colors: ["Warm Peach", "Terracotta", "Warm Coral", "Apricot"],
+          tips: "Choose warm, peachy blush tones that enhance your natural glow without looking ashy."
         },
         {
           category: "Eyeliner",
-          colors: ["Dark Brown", "Charcoal", "Deep Teal", "Bronze"],
-          tips: "Warm-toned eyeliners are more flattering than pure black. Try dark brown or bronze for a softer look."
+          colors: ["Warm Brown", "Bronze", "Warm Olive", "Warm Black"],
+          tips: "Warm-toned eyeliners are more flattering than pure black. Try warm brown or bronze for a softer look."
         }
       ]
     },
@@ -143,13 +145,13 @@ export const colorAnalysisData = {
       recommendations: [
         {
           category: "Natural Enhancement",
-          colors: ["Copper Highlights", "Golden Highlights", "Warm Caramel"],
-          tips: "Add warm-toned highlights to enhance your natural dark hair. Copper and golden tones create beautiful dimension."
+          colors: ["Golden Highlights", "Warm Caramel", "Copper Highlights"],
+          tips: "Add warm-toned highlights to enhance your natural dark hair. Golden and copper tones create beautiful dimension."
         },
         {
           category: "Bold Changes",
-          colors: ["Deep Burgundy", "Rich Auburn", "Warm Black"],
-          tips: "If you want to change your hair color, consider warm-based reds and deep burgundies for a dramatic look."
+          colors: ["Warm Auburn", "Copper Red", "Warm Black"],
+          tips: "If you want to change your hair color, consider warm-based reds and auburns for a striking look."
         },
         {
           category: "Avoid",
@@ -161,7 +163,7 @@ export const colorAnalysisData = {
 
     jewelry: {
       title: "Jewelry & Accessory Suggestions",
-      description: "Choose metals and accessories that harmonize with your warm undertones.",
+      description: "Choose metals and accessories that harmonize with your warm, golden undertones.",
       recommendations: [
         {
           category: "Best Metals",
@@ -170,8 +172,8 @@ export const colorAnalysisData = {
         },
         {
           category: "Gemstones",
-          colors: ["Amber", "Topaz", "Garnet", "Turquoise"],
-          tips: "Warm-toned gemstones like amber, topaz, and garnet enhance your natural coloring. Deep turquoise is also flattering."
+          colors: ["Amber", "Topaz", "Coral", "Warm Turquoise"],
+          tips: "Warm-toned gemstones like amber, topaz, and coral enhance your natural warmth. Warm turquoise is also flattering."
         },
         {
           category: "Avoid",
@@ -184,35 +186,35 @@ export const colorAnalysisData = {
 
   fashionIllustrations: {
     title: "Fashion Illustrations",
-    description: "Discover how to style your Dark Autumn palette across different occasions.",
+    description: "Discover how to style your Warm Autumn palette across different occasions.",
     styles: [
       {
         name: "Casual Style",
         image: "/manus-storage/casual_style_fe3b894c.png",
         description: "Relaxed and effortless with warm, earthy tones. Perfect for everyday wear.",
-        outfit: "Mustard yellow oversized sweater, dark olive green cargo pants, tan leather ankle boots",
-        colors: ["Mustard Yellow", "Olive Green", "Tan", "Warm Brown"]
+        outfit: "Mustard yellow oversized sweater, warm olive green cargo pants, tan leather ankle boots",
+        colors: ["Warm Gold", "Warm Olive", "Tan", "Warm Brown"]
       },
       {
         name: "Business Style",
         image: "/manus-storage/business_style_5f5ce9cc.png",
-        description: "Professional and polished with rich, sophisticated colors.",
-        outfit: "Deep teal tailored blazer, cream silk blouse, dark chocolate brown trousers, gold jewelry",
-        colors: ["Deep Teal", "Warm Cream", "Chocolate Brown", "Gold"]
+        description: "Professional and polished with rich, warm colors.",
+        outfit: "Warm caramel blazer, cream silk blouse, warm brown trousers, gold jewelry",
+        colors: ["Warm Caramel", "Warm Cream", "Warm Brown", "Gold"]
       },
       {
         name: "Evening Style",
         image: "/manus-storage/evening_style_e4cda0b7.png",
-        description: "Glamorous and elegant with jewel tones and luxurious textures.",
-        outfit: "Rich burgundy velvet gown, bronze heels, statement gold earrings",
-        colors: ["Burgundy", "Bronze", "Gold"]
+        description: "Glamorous and elegant with warm jewel tones and luxurious textures.",
+        outfit: "Terracotta velvet gown, bronze heels, statement gold earrings",
+        colors: ["Terracotta", "Bronze", "Gold"]
       },
       {
         name: "Weekend Style",
         image: "/manus-storage/weekend_style_88f22361.png",
         description: "Chic and comfortable with warm, earthy tones and accessible pieces.",
-        outfit: "Burnt orange floral midi dress, denim jacket, brown leather sandals",
-        colors: ["Burnt Orange", "Denim Blue", "Brown", "Warm Cream"]
+        outfit: "Warm coral floral midi dress, denim jacket, warm brown leather sandals",
+        colors: ["Warm Coral", "Denim Blue", "Warm Brown", "Warm Cream"]
       }
     ]
   }
