@@ -1,16 +1,67 @@
-import { useParams, Link } from "wouter";
+"use client";
+
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
 import { Palette, Sparkles, Shirt, Gem, Scissors, Zap, Download, ArrowLeft, Loader2 } from "lucide-react";
+import { useParams, useLocation } from "wouter";
+import { Link } from "wouter";
+import { trpc } from "@/lib/trpc";
+import { useState } from "react";
+import { toast } from "sonner";
 
 export default function Results() {
-  const { id } = useParams();
+  const [isDownloading, setIsDownloading] = useState(false);
 
-  // TODO: Fetch analysis results from API using the analysis ID
-  // For now, show a loading state
-  const isLoading = true;
-  const analysis = null;
+  // Get analysis from location state or fetch from API
+  // Note: Analysis data is passed via navigation state
+  const analysis = typeof window !== 'undefined' ? (window as any).__analysisData : null;
+
+  const downloadPDFMutation = trpc.colorAnalysis.downloadPDF.useMutation();
+
+  const handleDownloadPDF = async () => {
+    if (!analysis) {
+      toast.error("No analysis data available");
+      return;
+    }
+
+    setIsDownloading(true);
+    try {
+      const result = await downloadPDFMutation.mutateAsync({
+        analysis,
+        userName: "My Color Analysis",
+      });
+
+      if (result.success && result.pdf) {
+        // Convert base64 to blob
+        const binaryString = atob(result.pdf);
+        const bytes = new Uint8Array(binaryString.length);
+        for (let i = 0; i < binaryString.length; i++) {
+          bytes[i] = binaryString.charCodeAt(i);
+        }
+        const blob = new Blob([bytes], { type: "application/pdf" });
+
+        // Create download link
+        const url = window.URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = `Color_Analysis_${analysis.seasonalType.replace(/\s+/g, "_")}.pdf`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        window.URL.revokeObjectURL(url);
+
+        toast.success("PDF downloaded successfully!");
+      }
+    } catch (error) {
+      console.error("Error downloading PDF:", error);
+      toast.error("Failed to download PDF. Please try again.");
+    } finally {
+      setIsDownloading(false);
+    }
+  };
+
+  const isLoading = !analysis;
 
   if (isLoading) {
     return (
@@ -89,9 +140,28 @@ export default function Results() {
             <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
               {analysis?.seasonalType || "Loading..."}
             </h2>
-            <p className="text-xl text-gray-600">
+            <p className="text-xl text-gray-600 mb-8">
               Personalized color recommendations based on your unique features
             </p>
+
+            {/* Prominent Download PDF Button */}
+            <Button
+              onClick={handleDownloadPDF}
+              disabled={isDownloading}
+              className="bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-700 hover:to-orange-700 text-white font-semibold py-3 px-8 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 flex items-center gap-2 mx-auto mb-8"
+            >
+              {isDownloading ? (
+                <>
+                  <Loader2 className="w-5 h-5 animate-spin" />
+                  Generating PDF...
+                </>
+              ) : (
+                <>
+                  <Download className="w-5 h-5" />
+                  Download Your Color Guide
+                </>
+              )}
+            </Button>
           </div>
 
           {/* Color Analysis Tabs */}
@@ -121,7 +191,7 @@ export default function Results() {
                 <CardContent>
                   <p className="text-gray-700 mb-4">{analysis?.skinToneDescription}</p>
                   <div className="grid grid-cols-3 gap-4">
-                    {analysis?.primaryColors?.slice(0, 3).map((color, idx) => (
+                    {analysis?.primaryColors?.slice(0, 3).map((color: any, idx: number) => (
                       <div key={idx} className="text-center">
                         <div
                           className="w-full h-20 rounded-lg border-2 border-gray-200 mb-2"
@@ -170,36 +240,38 @@ export default function Results() {
                 Your Color Palette
               </CardTitle>
             </CardHeader>
-            <CardContent className="space-y-8">
-              <div>
-                <h4 className="font-semibold text-gray-900 mb-4">Primary Colors</h4>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                  {analysis?.primaryColors?.map((color, idx) => (
-                    <div key={idx} className="text-center">
-                      <div
-                        className="w-full h-20 rounded-lg border-2 border-gray-200 mb-2"
-                        style={{ backgroundColor: color.hex }}
-                      />
-                      <p className="text-sm font-medium">{color.name}</p>
-                      <p className="text-xs text-gray-500">{color.hex}</p>
-                    </div>
-                  ))}
+            <CardContent>
+              <div className="space-y-6">
+                <div>
+                  <h4 className="font-semibold text-gray-900 mb-4">Primary Colors</h4>
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                    {analysis?.primaryColors?.map((color: any, idx: number) => (
+                      <div key={idx} className="text-center">
+                        <div
+                          className="w-full h-20 rounded-lg border-2 border-gray-200 mb-2 shadow-md hover:shadow-lg transition-shadow"
+                          style={{ backgroundColor: color.hex }}
+                        />
+                        <p className="text-sm font-medium">{color.name}</p>
+                        <p className="text-xs text-gray-500">{color.hex}</p>
+                      </div>
+                    ))}
+                  </div>
                 </div>
-              </div>
 
-              <div>
-                <h4 className="font-semibold text-gray-900 mb-4">Neutral Colors</h4>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                  {analysis?.neutralColors?.map((color, idx) => (
-                    <div key={idx} className="text-center">
-                      <div
-                        className="w-full h-20 rounded-lg border-2 border-gray-200 mb-2"
-                        style={{ backgroundColor: color.hex }}
-                      />
-                      <p className="text-sm font-medium">{color.name}</p>
-                      <p className="text-xs text-gray-500">{color.hex}</p>
-                    </div>
-                  ))}
+                <div>
+                  <h4 className="font-semibold text-gray-900 mb-4">Neutral Colors</h4>
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                    {analysis?.neutralColors?.map((color: any, idx: number) => (
+                      <div key={idx} className="text-center">
+                        <div
+                          className="w-full h-20 rounded-lg border-2 border-gray-200 mb-2 shadow-md hover:shadow-lg transition-shadow"
+                          style={{ backgroundColor: color.hex }}
+                        />
+                        <p className="text-sm font-medium">{color.name}</p>
+                        <p className="text-xs text-gray-500">{color.hex}</p>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </div>
             </CardContent>
@@ -216,7 +288,7 @@ export default function Results() {
               </CardHeader>
               <CardContent>
                 <ul className="space-y-2">
-                  {analysis?.recommendations?.clothing?.map((rec, idx) => (
+                  {analysis?.recommendations?.clothing?.map((rec: string, idx: number) => (
                     <li key={idx} className="flex items-start gap-2 text-gray-700">
                       <span className="text-amber-600 font-bold">•</span>
                       {rec}
@@ -235,7 +307,7 @@ export default function Results() {
               </CardHeader>
               <CardContent>
                 <ul className="space-y-2">
-                  {analysis?.recommendations?.makeup?.map((rec, idx) => (
+                  {analysis?.recommendations?.makeup?.map((rec: string, idx: number) => (
                     <li key={idx} className="flex items-start gap-2 text-gray-700">
                       <span className="text-orange-600 font-bold">•</span>
                       {rec}
@@ -254,7 +326,7 @@ export default function Results() {
               </CardHeader>
               <CardContent>
                 <ul className="space-y-2">
-                  {analysis?.recommendations?.hair?.map((rec, idx) => (
+                  {analysis?.recommendations?.hair?.map((rec: string, idx: number) => (
                     <li key={idx} className="flex items-start gap-2 text-gray-700">
                       <span className="text-rose-600 font-bold">•</span>
                       {rec}
@@ -273,7 +345,7 @@ export default function Results() {
               </CardHeader>
               <CardContent>
                 <ul className="space-y-2">
-                  {analysis?.recommendations?.jewelry?.map((rec, idx) => (
+                  {analysis?.recommendations?.jewelry?.map((rec: string, idx: number) => (
                     <li key={idx} className="flex items-start gap-2 text-gray-700">
                       <span className="text-amber-600 font-bold">•</span>
                       {rec}
@@ -285,19 +357,43 @@ export default function Results() {
           </div>
 
           {/* Action Buttons */}
-          <div className="flex gap-4 justify-center mt-12">
+          <div className="flex flex-col sm:flex-row gap-4 justify-center mt-12">
             <Link href="/">
-              <Button variant="outline" className="flex items-center gap-2">
+              <Button variant="outline" className="flex items-center gap-2 w-full sm:w-auto">
                 <ArrowLeft className="w-4 h-4" />
                 Back to Home
               </Button>
             </Link>
+            <Button
+              onClick={handleDownloadPDF}
+              disabled={isDownloading}
+              className="flex items-center gap-2 bg-amber-600 hover:bg-amber-700 w-full sm:w-auto"
+            >
+              {isDownloading ? (
+                <>
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                  Generating...
+                </>
+              ) : (
+                <>
+                  <Download className="w-4 h-4" />
+                  Download PDF
+                </>
+              )}
+            </Button>
             <Link href="/analyze">
-              <Button className="flex items-center gap-2 bg-amber-600 hover:bg-amber-700">
-                <Download className="w-4 h-4" />
+              <Button className="flex items-center gap-2 bg-amber-600 hover:bg-amber-700 w-full sm:w-auto">
+                <Sparkles className="w-4 h-4" />
                 Get Another Analysis
               </Button>
             </Link>
+          </div>
+
+          {/* Footer */}
+          <div className="mt-16 text-center text-gray-600">
+            <p className="text-sm">
+              💡 Tip: Download your color guide and take it shopping to find clothes that make you look your best!
+            </p>
           </div>
         </div>
       </section>
