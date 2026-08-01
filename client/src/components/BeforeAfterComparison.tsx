@@ -85,6 +85,13 @@ export default function BeforeAfterComparison() {
         <p className="text-gray-600">
           See the dramatic difference between colors that work for you versus colors to avoid
         </p>
+        <a
+          href="/manus-storage/warm_autumn_color_swatch_guide_f42e32d9.pdf"
+          download="Warm_Autumn_Color_Swatch_Guide.pdf"
+          className="mt-4 inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-amber-600 hover:bg-amber-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-amber-500"
+        >
+          Download Warm Autumn Color Swatch Guide
+        </a>
       </div>
 
       <Card className="bg-white border-amber-200 overflow-hidden">
